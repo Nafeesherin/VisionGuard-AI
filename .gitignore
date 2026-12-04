@@ -151,6 +151,7 @@ activemq-data/
 
 # Environments
 .env
+.env.*
 .envrc
 .venv
 env/
@@ -221,3 +222,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.env
+venv/
+.venv/
+.env.*
+__pycache__/
+*.pyc
+
+# Generated evaluation results
+evaluation/results/*.jsonl
