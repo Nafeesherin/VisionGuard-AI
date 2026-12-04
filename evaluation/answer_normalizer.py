@@ -14,6 +14,12 @@ NUMBER_WORDS = {
     "ten": 10,
 }
 
+SPATIAL_RELATIONSHIPS = {
+    "fully_inside",
+    "partially_inside",
+    "outside",
+}
+
 
 def normalize_answer(response, reference_answer):
     if not response:
@@ -24,15 +30,12 @@ def normalize_answer(response, reference_answer):
     # Integer normalization
     if isinstance(reference_answer, int) and not isinstance(reference_answer, bool):
 
-        # Accept a single numeric answer
         if re.fullmatch(r"\d+", text):
             return int(text)
 
-        # Accept a single number written in words
         if text in NUMBER_WORDS:
             return NUMBER_WORDS[text]
 
-        # Accept a JSON-style answer
         match = re.fullmatch(r'\{\s*"answer"\s*:\s*(\d+)\s*\}', text)
 
         if match:
@@ -49,7 +52,6 @@ def normalize_answer(response, reference_answer):
         if text in ["false", "no"]:
             return False
 
-        # Accept a JSON-style answer
         match = re.fullmatch(r'\{\s*"answer"\s*:\s*(true|false)\s*\}', text)
 
         if match:
@@ -57,7 +59,41 @@ def normalize_answer(response, reference_answer):
 
         return None
 
+    # Spatial relationship normalization
     if isinstance(reference_answer, str):
+
+        if reference_answer in SPATIAL_RELATIONSHIPS:
+
+            # Accept exact labels
+            if text in SPATIAL_RELATIONSHIPS:
+                return text
+
+            # Accept natural-language variations
+            aliases = {
+                "fully inside": "fully_inside",
+                "completely inside": "fully_inside",
+                "partially inside": "partially_inside",
+                "partially overlapping": "partially_inside",
+                "overlapping": "partially_inside",
+                "outside": "outside",
+                "completely outside": "outside",
+            }
+
+            if text in aliases:
+                return aliases[text]
+
+            # Accept JSON-style answers
+            match = re.fullmatch(r'\{\s*"answer"\s*:\s*"([^"]+)"\s*\}', text)
+
+            if match:
+                answer = match.group(1).strip()
+                if answer in SPATIAL_RELATIONSHIPS:
+                    return answer
+                if answer in aliases:
+                    return aliases[answer]
+
+            return None
+
         return text
 
     return None

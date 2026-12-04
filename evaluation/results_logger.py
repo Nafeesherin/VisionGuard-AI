@@ -20,13 +20,23 @@ def save_result(
     normalized_answer,
     is_correct,
     model_name,
+    pair_id=None,
+    variant=None,
+    question_style=None,
+    evaluation_mode="visual",
 ):
+    """Save one model prediction with optional counterfactual metadata."""
+
     result = {
         "run_id": run_id,
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "image_id": image_id,
+        "pair_id": pair_id,
+        "variant": variant,
         "question": question,
         "category": category,
+        "question_style": question_style,
+        "evaluation_mode": evaluation_mode,
         "reference_answer": reference_answer,
         "model_answer": model_answer,
         "normalized_answer": normalized_answer,

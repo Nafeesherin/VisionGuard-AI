@@ -59,18 +59,38 @@ def ask_gemini(image_path, question):
     image_part = types.Part.from_bytes(data=image_bytes, mime_type=mime_type)
 
     prompt = f"""
-You are answering a visual benchmark question.
+You are answering a visual benchmark question about warehouse safety.
 
 Question: {question}
 
 STRICT OUTPUT RULES:
-- For counting questions, return only one integer.
-- For yes/no questions, return only True or False.
-- If the answer cannot be determined, return Uncertain.
-- Do not provide explanations.
-- Do not include Markdown, lists, or additional numbers.
 
-Return only the answer.
+1. For object-counting questions:
+   - Return only one integer.
+   - Example: 3
+
+2. For worker and safety-zone relationship questions:
+   - Examine the worker's entire visible body.
+   - Compare the worker's full bounding box with the safety-zone rectangle.
+   - Return exactly one of these labels:
+     fully_inside
+     partially_inside
+     outside
+
+   Definitions:
+   - fully_inside: The entire worker is within the safety zone.
+   - partially_inside: Some part of the worker overlaps the safety zone,
+     but the entire worker is not inside.
+   - outside: No positive-area overlap exists between the worker
+     and the safety zone.
+
+3. If the answer cannot be determined visually, return:
+   Uncertain
+
+4. Do not provide explanations.
+5. Do not include Markdown, lists, or additional numbers.
+6. Return only the answer.
+
 """
 
     for attempt in range(MAX_RETRIES):

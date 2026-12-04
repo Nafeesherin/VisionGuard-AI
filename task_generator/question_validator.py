@@ -7,6 +7,12 @@ VALID_CATEGORIES = {
 
 VALID_OBJECT_TYPES = {"worker", "forklift", "pallet", "rack"}
 
+VALID_SPATIAL_ANSWERS = {
+    "fully_inside",
+    "partially_inside",
+    "outside",
+}
+
 
 def validate_questions(questions, scene):
     """Validate generated benchmark questions against scene metadata."""
@@ -17,41 +23,39 @@ def validate_questions(questions, scene):
 
     valid_zone_ids = {zone["zone_id"] for zone in scene["safety_zones"]}
 
+    objects_by_id = {obj["object_id"]: obj for obj in scene["objects"]}
+
+    zones_by_id = {zone["zone_id"]: zone for zone in scene["safety_zones"]}
+
     for index, task in enumerate(questions, start=1):
 
-        # Validate question text
         question = task.get("question")
 
         if not isinstance(question, str) or not question.strip():
             errors.append(f"Task {index}: Missing or invalid question")
 
-        # Validate reference answer
         if "answer" not in task:
             errors.append(f"Task {index}: Missing reference answer")
 
-        # Validate category
         category = task.get("category")
 
         if category not in VALID_CATEGORIES:
             errors.append(f"Task {index}: Invalid category")
 
-        # Validate image ID
         if task.get("image_id") != scene["image_id"]:
             errors.append(f"Task {index}: Image ID mismatch")
 
-        # Validate object ID
         object_id = task.get("object_id")
 
         if object_id is not None and object_id not in valid_object_ids:
             errors.append(f"Task {index}: Unknown object ID")
 
-        # Validate zone ID
         zone_id = task.get("zone_id")
 
         if zone_id is not None and zone_id not in valid_zone_ids:
             errors.append(f"Task {index}: Unknown zone ID")
 
-        # Validate object-counting questions
+        # Object-counting validation
         if category == "object_counting":
 
             object_type = task.get("object_type")
@@ -71,27 +75,39 @@ def validate_questions(questions, scene):
                 if answer != actual_count:
                     errors.append(f"Task {index}: Incorrect object count answer")
 
-        # Validate spatial reasoning questions
+        # Spatial reasoning validation
         if category == "spatial_reasoning":
 
             answer = task.get("answer")
 
-            if not isinstance(answer, bool):
-                errors.append(f"Task {index}: Spatial answer must be True or False")
+            if answer not in VALID_SPATIAL_ANSWERS:
+                errors.append(f"Task {index}: Invalid spatial relationship answer")
 
             if object_id is None or object_id not in valid_object_ids:
                 errors.append(f"Task {index}: Missing or invalid worker ID")
 
-            else:
-                matching_object = next(
-                    (obj for obj in scene["objects"] if obj["object_id"] == object_id),
-                    None,
-                )
-
-                if matching_object["type"] != "worker":
-                    errors.append(f"Task {index}: Spatial object must be a worker")
+            elif objects_by_id[object_id]["type"] != "worker":
+                errors.append(f"Task {index}: Spatial object must be a worker")
 
             if zone_id is None or zone_id not in valid_zone_ids:
                 errors.append(f"Task {index}: Missing or invalid zone ID")
+
+            # Check the answer against the geometry
+            if (
+                object_id in valid_object_ids
+                and zone_id in valid_zone_ids
+                and objects_by_id[object_id]["type"] == "worker"
+                and answer in VALID_SPATIAL_ANSWERS
+            ):
+                from task_generator.answer_engine import (
+                    classify_worker_zone_relationship,
+                )
+
+                actual_answer = classify_worker_zone_relationship(
+                    objects_by_id[object_id], zones_by_id[zone_id]
+                )
+
+                if answer != actual_answer:
+                    errors.append(f"Task {index}: Incorrect spatial answer")
 
     return errors

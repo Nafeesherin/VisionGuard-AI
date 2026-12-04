@@ -9,30 +9,39 @@ from evaluation.results_logger import save_result
 from evaluation.answer_normalizer import normalize_answer
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-METADATA_PATH = PROJECT_ROOT / "data" / "metadata" / "warehouse_001.json"
+
+METADATA_DIR = PROJECT_ROOT / "image-generator" / "scene_metadata_v2"
+
+IMAGE_DIR = PROJECT_ROOT / "image-generator" / "generated_images_v2"
+
+METADATA_PATH = METADATA_DIR / "warehouse_005.json"
 
 
 def evaluate_scene():
+
     run_id = str(uuid4())
 
     scene = load_scene(METADATA_PATH)
 
-    image_path = Path(scene["image_path"])
-
-    if not image_path.is_absolute():
-        image_path = PROJECT_ROOT / image_path
+    image_path = IMAGE_DIR / Path(scene["image_path"]).name
 
     if not image_path.is_file():
         raise FileNotFoundError(f"Warehouse image not found: {image_path}")
 
-    questions = generate_questions(scene)
+    all_questions = generate_questions(scene)
 
+    questions = [task for task in all_questions if task["evaluation_mode"] == "visual"]
+
+    print("Total generated questions:", len(all_questions))
+    print("Visual questions sent to Gemini:", len(questions))
+    print("Metadata-only diagnostic questions:", len(all_questions) - len(questions))
     print("=" * 50)
     print("VISIONGUARD AI - MODEL EVALUATION")
     print("=" * 50)
 
     print("Run ID:", run_id)
     print("Image ID:", scene["image_id"])
+    print("Image path:", image_path)
     print("Model:", MODEL_NAME)
     print("Total questions:", len(questions))
 
@@ -53,6 +62,7 @@ def evaluate_scene():
         print("Reference Answer:", reference_answer)
 
         try:
+
             model_answer = ask_gemini(image_path, question)
 
             normalized_answer = normalize_answer(model_answer, reference_answer)
@@ -84,6 +94,7 @@ def evaluate_scene():
                 correct += 1
 
         except Exception as error:
+
             failed += 1
             print("Evaluation failed:", error)
 
