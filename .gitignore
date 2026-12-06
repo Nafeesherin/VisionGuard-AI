@@ -232,7 +232,7 @@ __pycache__/
 
 # Generated evaluation results
 evaluation/results/*.jsonl
-# Python virtual environments
+# Python virtual environments 
 .venv/
 **/.venv/
 
@@ -249,3 +249,21 @@ image-generator/scene_metadata_v2/
 # Backup Python files
 image-generator/*backup.py
 image-generator/**/*backup.py
+# Local benchmark data and generated results
+data/*.db
+data/*.db-journal
+data/images/
+data/metadata/
+benchmark_data/
+
+# Python backups and generated files
+*_bk.py
+__pycache__/
+*.py[cod]
+
+# Generated benchmark images and metadata
+image-generator/generated_images_v2/
+image-generator/scene_metadata_v2/
+
+# Local evaluation outputs
+evaluation/results/
