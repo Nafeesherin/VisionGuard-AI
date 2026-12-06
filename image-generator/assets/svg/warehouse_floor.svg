@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="flLighting" cx="50%" cy="48%" r="70%">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="70%" stop-color="#B8C4D0"/>
+      <stop offset="100%" stop-color="#9EABB8"/>
+    </radialGradient>
+    <!-- Concrete expansion joint grid + subtle speckle -->
+    <pattern id="flConcrete" width="160" height="160" patternUnits="userSpaceOnUse">
+      <rect width="160" height="160" fill="none" stroke="#94A3B8" stroke-width="1.5" opacity="0.48"/>
+      <circle cx="24" cy="36" r="1.4" fill="#64748B" opacity="0.22"/>
+      <circle cx="78" cy="18" r="1.1" fill="#475569" opacity="0.18"/>
+      <circle cx="132" cy="54" r="1.5" fill="#64748B" opacity="0.20"/>
+      <circle cx="46" cy="112" r="1.2" fill="#475569" opacity="0.22"/>
+      <circle cx="114" cy="134" r="1.6" fill="#64748B" opacity="0.18"/>
+      <circle cx="144" cy="92" r="1.0" fill="#F8FAFC" opacity="0.25"/>
+      <circle cx="62" cy="76" r="1.2" fill="#F8FAFC" opacity="0.20"/>
+    </pattern>
+    <!-- Diagonal industrial safety border pattern for staging edges -->
+    <pattern id="flPedestrian" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="14" fill="#EAB308" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Base polished concrete floor + slab pattern -->
+  <rect width="1280" height="720" fill="url(#flLighting)"/>
+  <rect width="1280" height="720" fill="url(#flConcrete)"/>
+
+  <!-- Subtle perimeter industrial wall curb -->
+  <rect x="6" y="6" width="1268" height="708" fill="none" stroke="#475569" stroke-width="12"/>
+  <rect x="14" y="14" width="1252" height="692" fill="none" stroke="#64748B" stroke-width="2" opacity="0.6"/>
+
+  <!-- Main horizontal forklift transit aisle markings -->
+  <line x1="48" y1="248" x2="1232" y2="248" stroke="#EAB308" stroke-width="5" opacity="0.72"/>
+  <line x1="48" y1="472" x2="1232" y2="472" stroke="#EAB308" stroke-width="5" opacity="0.72"/>
+  <line x1="48" y1="360" x2="1232" y2="360" stroke="#EAB308" stroke-width="3" stroke-dasharray="28 22" opacity="0.48"/>
+
+  <!-- Subtle aisle directional chevron markers -->
+  <g fill="none" stroke="#EAB308" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.42">
+    <polyline points="300,295 322,308 300,321"/>
+    <polyline points="640,295 662,308 640,321"/>
+    <polyline points="980,295 1002,308 980,321"/>
+    <polyline points="322,399 300,412 322,425"/>
+    <polyline points="662,399 640,412 662,425"/>
+    <polyline points="1002,399 980,412 1002,425"/>
+  </g>
+
+  <!-- Designated pedestrian walkway lane along bottom edge -->
+  <rect x="48" y="624" width="1184" height="54" fill="#10B981" opacity="0.09"/>
+  <line x1="48" y1="624" x2="1232" y2="624" stroke="#EAB308" stroke-width="4" opacity="0.75"/>
+  <rect x="52" y="630" width="44" height="42" fill="url(#flPedestrian)"/>
+  <rect x="1184" y="630" width="44" height="42" fill="url(#flPedestrian)"/>
+
+  <!-- Corner staging bay L-brackets -->
+  <g fill="none" stroke="#F8FAFC" stroke-width="3" opacity="0.45">
+    <polyline points="60,96 60,60 96,60"/>
+    <polyline points="1184,60 1220,60 1220,96"/>
+  </g>
+</svg>

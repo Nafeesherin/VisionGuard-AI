@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local benchmark data and generated results
+data/*.db
+data/*.db-journal
+data/images/
+data/metadata/
+benchmark_data/
+
+# Python backups and generated files
+*_bk.py
+__pycache__/
+*.py[cod]
+
+# Generated benchmark images and metadata
+image-generator/generated_images_v2/
+image-generator/scene_metadata_v2/
+
+# Local evaluation outputs
+evaluation/results/
