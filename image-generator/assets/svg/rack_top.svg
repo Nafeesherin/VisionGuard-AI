@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="192" viewBox="0 0 512 192">
+  <defs>
+    <pattern id="rkMesh" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#64748B" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <linearGradient id="rkBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="50%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <filter id="rkShadow" x="-6%" y="-12%" width="112%" height="124%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#rkShadow)">
+    <!-- Dark rack interior floor & steel wire mesh deck -->
+    <rect x="16" y="18" width="480" height="156" rx="4" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+    <rect x="24" y="26" width="464" height="140" fill="url(#rkMesh)"/>
+
+    <!-- Stored goods / pallets sitting inside the 3 rack bays -->
+    <!-- Bay 1: Twin wooden crates -->
+    <rect x="34" y="34" width="64" height="124" rx="3" fill="#C99A6B" stroke="#784E24" stroke-width="2"/>
+    <rect x="42" y="44" width="48" height="46" rx="2" fill="#DFB98A" stroke="#784E24" stroke-width="1.5"/>
+    <rect x="42" y="102" width="48" height="46" rx="2" fill="#D4A672" stroke="#784E24" stroke-width="1.5"/>
+    <rect x="108" y="36" width="56" height="120" rx="3" fill="#3B82F6" stroke="#1E3A8A" stroke-width="2"/>
+    <line x1="118" y1="48" x2="154" y2="48" stroke="#93C5FD" stroke-width="3"/>
+    <line x1="118" y1="144" x2="154" y2="144" stroke="#93C5FD" stroke-width="3"/>
+
+    <!-- Bay 2: Shrink-wrapped industrial pallet & dark totes -->
+    <rect x="184" y="34" width="72" height="124" rx="3" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+    <rect x="192" y="42" width="56" height="108" rx="2" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="192" y1="42" x2="248" y2="150" stroke="#F8FAFC" stroke-width="3" opacity="0.65"/>
+    <rect x="266" y="38" width="62" height="54" rx="3" fill="#D4A672" stroke="#784E24" stroke-width="2"/>
+    <rect x="266" y="100" width="62" height="54" rx="3" fill="#C1945E" stroke="#784E24" stroke-width="2"/>
+
+    <!-- Bay 3: Heavy boxes & strapped unit load -->
+    <rect x="348" y="34" width="68" height="124" rx="3" fill="#B48454" stroke="#784E24" stroke-width="2"/>
+    <rect x="356" y="42" width="52" height="108" rx="2" fill="#DFB98A" stroke="#784E24" stroke-width="1.5"/>
+    <rect x="356" y="90" width="52" height="12" fill="#F8FAFC" opacity="0.65"/>
+    <rect x="424" y="36" width="54" height="120" rx="3" fill="#475569" stroke="#1E293B" stroke-width="2"/>
+    <rect x="432" y="46" width="38" height="44" rx="2" fill="#64748B"/>
+    <rect x="432" y="102" width="38" height="44" rx="2" fill="#64748B"/>
+
+    <!-- Horizontal orange steel load beams (front & back edges) -->
+    <rect x="12" y="14" width="488" height="16" rx="2" fill="url(#rkBeam)" stroke="#9A3412" stroke-width="2"/>
+    <rect x="12" y="162" width="488" height="16" rx="2" fill="url(#rkBeam)" stroke="#9A3412" stroke-width="2"/>
+    <!-- Cross-tie braces -->
+    <rect x="168" y="18" width="10" height="156" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+    <rect x="334" y="18" width="10" height="156" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+
+    <!-- Heavy-duty blue steel upright frame posts with anchor bolts -->
+    <g fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2">
+      <rect x="8" y="8" width="22" height="26" rx="3"/>
+      <rect x="8" y="158" width="22" height="26" rx="3"/>
+      <rect x="162" y="8" width="22" height="26" rx="3"/>
+      <rect x="162" y="158" width="22" height="26" rx="3"/>
+      <rect x="328" y="8" width="22" height="26" rx="3"/>
+      <rect x="328" y="158" width="22" height="26" rx="3"/>
+      <rect x="482" y="8" width="22" height="26" rx="3"/>
+      <rect x="482" y="158" width="22" height="26" rx="3"/>
+    </g>
+    <!-- Steel bolt dots on upright caps -->
+    <g fill="#93C5FD">
+      <circle cx="19" cy="21" r="3"/><circle cx="19" cy="171" r="3"/>
+      <circle cx="173" cy="21" r="3"/><circle cx="173" cy="171" r="3"/>
+      <circle cx="339" cy="21" r="3"/><circle cx="339" cy="171" r="3"/>
+      <circle cx="493" cy="21" r="3"/><circle cx="493" cy="171" r="3"/>
+    </g>
+  </g>
+</svg>

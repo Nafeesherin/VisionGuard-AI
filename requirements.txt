@@ -1,0 +1,7 @@
+google-genai==2.33.0
+python-dotenv==1.2.4
+Pillow==12.3.0
+svg2png-py
+streamlit
+pandas
+plotly
