@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="wkHelmetGrad" cx="42%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="55%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#CA8A04"/>
+    </radialGradient>
+    <linearGradient id="wkVestGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A3E635"/>
+      <stop offset="50%" stop-color="#84CC16"/>
+      <stop offset="100%" stop-color="#65A30D"/>
+    </linearGradient>
+    <filter id="wkShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#wkShadow)">
+    <!-- Steel-toe work boots slightly visible beneath stride -->
+    <ellipse cx="144" cy="96" rx="22" ry="12" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+    <ellipse cx="122" cy="160" rx="22" ry="12" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+
+    <!-- Arms in dark navy work shirt reaching slightly forward -->
+    <path d="M104 60 Q146 54 176 74 Q184 82 176 92 Q152 84 114 88 Z"
+          fill="#1E3A5F" stroke="#0F172A" stroke-width="2.5"/>
+    <path d="M104 196 Q146 202 176 182 Q184 174 176 164 Q152 172 114 168 Z"
+          fill="#1E3A5F" stroke="#0F172A" stroke-width="2.5"/>
+
+    <!-- Protective work gloves / hands -->
+    <circle cx="178" cy="83" r="11" fill="#FDBA74" stroke="#7C2D12" stroke-width="2"/>
+    <circle cx="178" cy="173" r="11" fill="#FDBA74" stroke="#7C2D12" stroke-width="2"/>
+
+    <!-- Torso / shoulders wearing high-visibility safety vest -->
+    <path d="M84 68 Q128 54 152 78 Q166 128 152 178 Q128 202 84 188 Q68 128 84 68 Z"
+          fill="url(#wkVestGrad)" stroke="#365314" stroke-width="3"/>
+
+    <!-- Reflective silver safety strips across shoulders & back -->
+    <path d="M90 78 L144 82 L144 95 L88 92 Z" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+    <path d="M88 164 L144 161 L144 174 L90 178 Z" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+    <rect x="80" y="92" width="16" height="72" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+
+    <!-- Collar / neck shadow -->
+    <circle cx="122" cy="128" r="46" fill="#0F172A" opacity="0.22"/>
+
+    <!-- Top-down Safety Hard Hat (brim facing slightly forward +X) -->
+    <ellipse cx="128" cy="128" rx="46" ry="42" fill="#EAB308" stroke="#713F12" stroke-width="3"/>
+    <!-- Front visor peak -->
+    <path d="M158 98 Q182 128 158 158 L148 150 Q164 128 148 106 Z"
+          fill="#FACC15" stroke="#713F12" stroke-width="2"/>
+    <!-- Hard hat dome -->
+    <ellipse cx="124" cy="128" rx="38" ry="36" fill="url(#wkHelmetGrad)" stroke="#854D0E" stroke-width="2"/>
+    <!-- Central structural ridge rib -->
+    <rect x="88" y="122" width="74" height="12" rx="6" fill="#FEF08A" stroke="#A16207" stroke-width="1.8"/>
+    <!-- Specular shine -->
+    <ellipse cx="114" cy="112" rx="14" ry="7" fill="#FFFFFF" opacity="0.45" transform="rotate(-18 114 112)"/>
+  </g>
+</svg>
