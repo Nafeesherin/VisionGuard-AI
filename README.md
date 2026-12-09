@@ -36,15 +36,13 @@ VisionGuard AI addresses this challenge through controlled synthetic scenarios, 
 
 ## 🖥️ Platform Screenshots
 
-Add your actual application screenshots in the `docs/images/` folder.
-
 | Dataset Studio | Question Studio |
 |---|---|
-| ![Dataset Studio](docs/images/dataset-studio.png) | ![Question Studio](docs/images/question-studio.png) |
+| ![Dataset Studio](docs/images/dataset-studio.png.jpeg) | ![Question Studio](docs/images/question-studio.png.jpeg) |
 
 | Model Evaluation | Counterfactual Testing |
 |---|---|
-| ![Model Evaluation](docs/images/model-evaluation.png) | ![Counterfactual Testing](docs/images/counterfactual-testing.png) |
+| ![Model Evaluation](docs/images/model-evaluation.png.jpeg) | ![Counterfactual Testing](docs/images/counterfactual-testing.png.jpeg) |
 
 ## ⚙️ System Workflow
 
